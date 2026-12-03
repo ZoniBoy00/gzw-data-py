@@ -21,8 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Unit tests
+      - name: Tests (unit and local-server end-to-end)
         run: python -m unittest discover -s tests
+      - name: Lint and type check
+        if: matrix.python-version == '3.13'
+        run: |
+          python -m pip install -e ".[dev]"
+          ruff check .
+          mypy
       - name: Build package
         run: |
           python -m pip install build
@@ -45,5 +51,8 @@ jobs:
           assert len(c.datasets()) > 10
           assert c.get("weapons", "ak-12")["name"] == "AK-12"
           assert c.get("weapons", "does-not-exist") is None
+          assert c.find_by_name("weapons", "AK-12")["id"] == "ak-12"
+          assert c.get_many("weapons", ["ak-12", "nope"])["nope"] is None
+          c.close()
           print("ok")
           PY

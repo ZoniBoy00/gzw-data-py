@@ -4,8 +4,8 @@ Releases are automatic. A push to `main` that changes the version in `pyproject.
 
 ## Each release
 
-1. Bump `version` in `pyproject.toml` **and** `__version__` in `gzw_data/__init__.py`, and the `user_agent` default in `gzw_data/client.py`. A test fails if they disagree.
-2. Run `python -m unittest discover -s tests` and push to `main`.
+1. Bump `version` in `pyproject.toml` **and** `__version__` in `gzw_data/_version.py` (the user agent follows it). A test fails if they disagree.
+2. Run `python -m unittest discover -s tests`, `ruff check .` and `mypy`, then push to `main`.
 3. The `Publish to PyPI` workflow then:
    - reads the version and checks whether it is already on PyPI (if it is, it stops without error),
    - runs the tests and builds the sdist and wheel,

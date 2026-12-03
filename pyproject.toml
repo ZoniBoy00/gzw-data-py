@@ -35,6 +35,22 @@ Issues = "https://github.com/ZoniBoy00/gzw-data-py/issues"
 Changelog = "https://github.com/ZoniBoy00/gzw-data-py/releases"
 PyPI = "https://pypi.org/project/gzw-data/"
 
+[project.optional-dependencies]
+dev = ["mypy>=1.10", "ruff>=0.5"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["gzw_data", "scripts"]
+
+[tool.ruff]
+line-length = 200
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]
+
 [tool.setuptools]
 packages = ["gzw_data"]
 

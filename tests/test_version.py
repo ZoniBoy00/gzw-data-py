@@ -1,8 +1,10 @@
+import inspect
 import re
 import unittest
 from pathlib import Path
 
 import gzw_data
+from gzw_data import GzwDataClient, _version
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -12,13 +14,13 @@ class VersionTests(unittest.TestCase):
         text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         match = re.search(r'^version = "([^"]+)"', text, re.MULTILINE)
         self.assertIsNotNone(match)
+        self.assertEqual(_version.__version__, match.group(1))
         self.assertEqual(gzw_data.__version__, match.group(1))
 
     def test_user_agent_carries_the_version(self):
-        source = (ROOT / "gzw_data" / "client.py").read_text(encoding="utf-8")
-        match = re.search(r'user_agent: str = "gzw-data-python/([^"]+)"', source)
-        self.assertIsNotNone(match)
-        self.assertEqual(match.group(1), gzw_data.__version__)
+        default = inspect.signature(GzwDataClient.__init__).parameters["user_agent"].default
+        self.assertEqual(default, f"gzw-data-python/{gzw_data.__version__}")
+        self.assertEqual(GzwDataClient().user_agent, default)
 
 
 if __name__ == "__main__":

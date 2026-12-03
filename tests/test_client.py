@@ -96,6 +96,70 @@ class ClientTests(unittest.TestCase):
         sleep.assert_called_once_with(30)
         self.assertEqual(ctx.exception.retry_after, 600.0)
 
+    def test_retry_backoff_is_jittered_and_bounded(self):
+        from unittest import mock
+
+        def opener(req, timeout):
+            raise http_error(req, 503, "UNAVAILABLE")
+
+        for roll, expected in ((0.0, 0.2), (0.999999, 0.4)):
+            with mock.patch("gzw_data.client.time.sleep") as sleep, mock.patch("gzw_data.client.random.random", return_value=roll):
+                with self.assertRaises(GzwApiError):
+                    GzwDataClient(opener=opener, retries=1).request("health")
+            self.assertAlmostEqual(sleep.call_args[0][0], expected, places=3)
+
+    def test_network_errors_are_retried_then_reported(self):
+        from unittest import mock
+
+        calls = []
+
+        def opener(req, timeout):
+            calls.append(1)
+            raise urllib.error.URLError("boom")
+
+        with mock.patch("gzw_data.client.time.sleep"), self.assertRaises(GzwApiError) as ctx:
+            GzwDataClient(opener=opener, retries=2).request("health")
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(ctx.exception.code, "NETWORK_ERROR")
+
+    def test_invalid_json_is_not_retried(self):
+        calls = []
+
+        def opener(req, timeout):
+            calls.append(1)
+            return FakeResponse(b"<html>")
+
+        with self.assertRaises(GzwApiError) as ctx:
+            GzwDataClient(opener=opener, retries=3).request("health")
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(ctx.exception.code, "INVALID_RESPONSE")
+
+    def test_gzip_responses_are_decoded(self):
+        import gzip
+
+        class Gzipped(FakeResponse):
+            headers = {"Content-Encoding": "gzip"}
+
+        def opener(req, timeout):
+            return Gzipped(gzip.compress(json.dumps({"data": {"ok": True}}).encode()))
+
+        self.assertEqual(GzwDataClient(opener=opener).health(), {"ok": True})
+
+    def test_requests_identify_the_client(self):
+        seen = []
+
+        def opener(req, timeout):
+            seen.append({k.lower(): v for k, v in req.header_items()})
+            return envelope({})
+
+        GzwDataClient(opener=opener).health()
+        self.assertEqual(seen[0]["x-client"], "gzw-data-python")
+        self.assertIn("gzip", seen[0]["accept-encoding"])
+
+    def test_context_manager_closes_the_client(self):
+        with GzwDataClient(opener=lambda req, timeout: envelope({})) as client:
+            self.assertEqual(client.health(), {})
+
     def test_does_not_retry_client_errors(self):
         calls = []
 
