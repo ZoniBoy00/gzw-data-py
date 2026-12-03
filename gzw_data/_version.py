@@ -1,3 +1,3 @@
 """Single source of the package version (kept equal to pyproject.toml by a test)."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
