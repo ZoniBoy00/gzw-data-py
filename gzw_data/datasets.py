@@ -431,7 +431,6 @@ class CollimatorsRecord(_RecordBase, total=False):
 
     buy_price: str
     image: str
-    magnification: str
     manufacturer: str
     numeric_values: Dict[str, Any]
     sighting_range: str
@@ -983,7 +982,6 @@ class MagazinesRecord(_RecordBase, total=False):
     """One record of the ``magazines`` dataset; every field except id and name may be absent."""
 
     buy_price: str
-    caliber: str
     capacity: str
     image: str
     manufacturer: str
@@ -1144,10 +1142,8 @@ class PistolGripsRecord(_RecordBase, total=False):
     manufacturer: str
     numeric_values: Dict[str, Any]
     recoil_control: str
-    size_change_vertical: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1318,7 +1314,6 @@ class ScopesRecord(_RecordBase, total=False):
     sighting_range: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1397,7 +1392,6 @@ class StocksRecord(_RecordBase, total=False):
     size_change_horizontal: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1415,7 +1409,6 @@ class SuppressorsRecord(_RecordBase, total=False):
     size_change_horizontal: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
