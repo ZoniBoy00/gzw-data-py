@@ -33,6 +33,7 @@ DatasetName = Literal[
     "drink",
     "drinks",
     "electronics",
+    "event_content",
     "evidence",
     "experience_actions",
     "experience_levels",
@@ -76,6 +77,7 @@ DatasetName = Literal[
     "medical",
     "military_equipment",
     "military_material",
+    "miscellaneous",
     "mortar_rounds",
     "mounts",
     "muzzle_devices",
@@ -147,6 +149,7 @@ DATASET_NAMES: Tuple[str, ...] = (
     "drink",
     "drinks",
     "electronics",
+    "event_content",
     "evidence",
     "experience_actions",
     "experience_levels",
@@ -190,6 +193,7 @@ DATASET_NAMES: Tuple[str, ...] = (
     "medical",
     "military_equipment",
     "military_material",
+    "miscellaneous",
     "mortar_rounds",
     "mounts",
     "muzzle_devices",
@@ -431,7 +435,6 @@ class CollimatorsRecord(_RecordBase, total=False):
 
     buy_price: str
     image: str
-    magnification: str
     manufacturer: str
     numeric_values: Dict[str, Any]
     sighting_range: str
@@ -548,6 +551,18 @@ class ElectronicsRecord(_RecordBase, total=False):
     numeric_values: Dict[str, Any]
     sell_price: str
     sell_price_source: str
+    type: str
+    weight: str
+
+
+class EventContentRecord(_RecordBase, total=False):
+    """One record of the ``event_content`` dataset; every field except id and name may be absent."""
+
+    grid_size: str
+    image: str
+    manufacturer: str
+    numeric_values: Dict[str, Any]
+    sell_price: str
     type: str
     weight: str
 
@@ -983,7 +998,6 @@ class MagazinesRecord(_RecordBase, total=False):
     """One record of the ``magazines`` dataset; every field except id and name may be absent."""
 
     buy_price: str
-    caliber: str
     capacity: str
     image: str
     manufacturer: str
@@ -1075,6 +1089,18 @@ class MilitaryMaterialRecord(_RecordBase, total=False):
     weight: str
 
 
+class MiscellaneousRecord(_RecordBase, total=False):
+    """One record of the ``miscellaneous`` dataset; every field except id and name may be absent."""
+
+    grid_size: str
+    image: str
+    manufacturer: str
+    numeric_values: Dict[str, Any]
+    sell_price: str
+    type: str
+    weight: str
+
+
 class MortarRoundsRecord(_RecordBase, total=False):
     """One record of the ``mortar_rounds`` dataset; every field except id and name may be absent."""
 
@@ -1144,10 +1170,8 @@ class PistolGripsRecord(_RecordBase, total=False):
     manufacturer: str
     numeric_values: Dict[str, Any]
     recoil_control: str
-    size_change_vertical: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1318,7 +1342,6 @@ class ScopesRecord(_RecordBase, total=False):
     sighting_range: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1397,7 +1420,6 @@ class StocksRecord(_RecordBase, total=False):
     size_change_horizontal: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1415,7 +1437,6 @@ class SuppressorsRecord(_RecordBase, total=False):
     size_change_horizontal: str
     sold_by: str
     type: str
-    weapon_handling: str
     weight: str
 
 
@@ -1678,6 +1699,7 @@ RECORD_TYPES: Dict[str, Any] = {
     "drink": DrinkRecord,
     "drinks": DrinksRecord,
     "electronics": ElectronicsRecord,
+    "event_content": EventContentRecord,
     "evidence": EvidenceRecord,
     "experience_actions": ExperienceActionsRecord,
     "experience_levels": ExperienceLevelsRecord,
@@ -1721,6 +1743,7 @@ RECORD_TYPES: Dict[str, Any] = {
     "medical": MedicalRecord,
     "military_equipment": MilitaryEquipmentRecord,
     "military_material": MilitaryMaterialRecord,
+    "miscellaneous": MiscellaneousRecord,
     "mortar_rounds": MortarRoundsRecord,
     "mounts": MountsRecord,
     "muzzle_devices": MuzzleDevicesRecord,
